@@ -1,18 +1,34 @@
 #include "../include/ParserFile.h"
+#include <iostream>
 
-static stringstream lireFile(const fs::path& chemin) {
-	ifstream fichier(chemin);
+stringstream lireFile(const fs::path& chemin) {
+	ifstream fichier(chemin.string());
 	std::stringstream contenu;
 	if (fichier.is_open()) {
-		std::stringstream contenu(std::istreambuf_iterator<char>(fichier), std::istreambuf_iterator<char>);
+		std::cout << "ouverture du fichier avec succès..\n";
+		contenu << string(std::istreambuf_iterator<char>(fichier), std::istreambuf_iterator<char>());
+	}
+	else {
+		std::cout << "erreur lors de l'ouverture du fichier..\n";
 	}
 	return contenu;
 }
-static vector<string> parserFile(const fs::path& chemin) {
+
+stringstream cleanFileContent(string contenu) {
+	for (int i = 0; i <= contenu.size() - 1; ++i) {
+		if (contenu[i] == '.' || contenu[i] == ';') {
+			contenu[i] = ' ';
+		}
+	}
+	return stringstream(contenu);
+}
+
+std::vector<std::string> parserFile(const fs::path& chemin){
 	vector<string> vectMot;
 	string mot;
-	stringstream contenuFile = lireFile(chemin);
-	while (contenuFile >> mot) {
+	stringstream Filecontent = lireFile(chemin);
+	Filecontent = cleanFileContent(Filecontent.str());
+	while (Filecontent >> mot) {
 		vectMot.push_back(mot);
 	}
 	return vectMot;

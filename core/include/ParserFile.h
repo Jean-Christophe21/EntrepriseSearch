@@ -9,7 +9,9 @@
 namespace fs = std::filesystem;
 using namespace std;
 
+stringstream cleanFileContent(string contenu);
 
-vector<string> parserFile(fs::path chemin);
+stringstream lireFile(const fs::path& chemin);
 
-int getFileTaille(fs::path chemin);
+std::vector<std::string> parserFile(const fs::path& chemin);
+

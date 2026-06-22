@@ -1,9 +1,8 @@
 
 add_executable(testApp main.cpp)
 
-set_property(TARGET testApp PROPERTY CXX_STANDARD 20)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if (CMAKE_VERSION VERSION_GREATER 3.12)
+  set_property(TARGET EntrepriseSearch PROPERTY CXX_STANDARD 20)
+endif()
 
-#target_include_directories()
 target_link_libraries(testApp PUBLIC core_lib)
-#target_include_directories(testApp include)
