@@ -16,7 +16,7 @@ stringstream lireFile(const fs::path& chemin) {
 
 stringstream cleanFileContent(string contenu) {
 	for (int i = 0; i <= contenu.size() - 1; ++i) {
-		if (contenu[i] == '.' || contenu[i] == ';') {
+		if (std::ispunct(static_cast<unsigned char>(contenu[i]))) {
 			contenu[i] = ' ';
 		}
 	}
