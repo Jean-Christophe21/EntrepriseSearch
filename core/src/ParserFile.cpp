@@ -1,5 +1,6 @@
 #include "../include/ParserFile.h"
 #include <iostream>
+#include <execution>
 
 stringstream lireFile(const fs::path& chemin) {
 	ifstream fichier(chemin.string());
@@ -11,12 +12,17 @@ stringstream lireFile(const fs::path& chemin) {
 	else {
 		std::cout << "erreur lors de l'ouverture du fichier..\n";
 	}
-	return contenu;
+	
+	string tempContenu = contenu.str();
+	string result(tempContenu.size(), '\0');
+	std::transform(std::execution::par, tempContenu.begin(), tempContenu.end(), result.begin(), [](unsigned char c) { return std::tolower(c); });
+
+	return (stringstream)result;
 }
 
 stringstream cleanFileContent(string contenu) {
 	for (int i = 0; i <= contenu.size() - 1; ++i) {
-		if (contenu[i] == '.' || contenu[i] == ';') {
+		if (std::ispunct(static_cast<unsigned char>(contenu[i]))) {
 			contenu[i] = ' ';
 		}
 	}
