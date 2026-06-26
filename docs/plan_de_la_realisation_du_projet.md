@@ -1,0 +1,17 @@
+# Plan pour la réalisation de ce Projet EnterpriseSearch :
+
+Nous allons structurer les différentes étapes pour réaliser notre projet ``EnterpriseSearch``.\
+Voici en quelques sortes les différentes étapes et ce qu'on devra faire durant ces différentes parties :
+
+1. Dans un premier temps nous devrons mettre en place la partie du cœur de l'application chargé de l'indexation des fichiers;
+2. Réaliser la partie du cœur du système chargé de la recherche dans les fichiers;
+3. Ensuite la logique de l'application permettant de lancer l'indexation et la recherche dans le contenu des fichiers;
+4. Créer les fonctions qui vont répondre aux diverses fonctionnalités du système;
+5. Créer une petite logique en CLI permettant déjà de tester l'application en ligne de commande;
+6. Ajouter la couche interface graphique en qt
+
+## détails des tâches à faire dans chaque sous partie
+voici une description des réalisation précises à faire à chaque étapes:
+### Etapes 1 : réalisation du cœur du moteur d'indexation : 
+- à ce niveau on devra dans un premier temps coder la lecture du contenu du fichier
+- implementer la logique de parcours des fichiers suivant
