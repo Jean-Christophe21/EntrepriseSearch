@@ -1,5 +1,5 @@
 
-add_library(core_lib STATIC src/ParserFile.cpp)
+add_library(core_lib STATIC src/ParserFile.cpp "include/IndexerDossier.h" "src/IndexerDossier.cpp")
 
 target_compile_features(core_lib PUBLIC cxx_std_20)
 

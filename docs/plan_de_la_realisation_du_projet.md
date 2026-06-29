@@ -18,6 +18,7 @@ voici une description des réalisation précises à faire à chaque étapes:
 - implementation de la grande fonction qui se charge de parcourir tous les dossiers de l'arborescence et d'indexer leur contenu;
 - mettre cette ou ces fonction(s) dans  des fonctions englobantes qui vont en faire des fonctonnalités et pouvoir décider des dossiers
 à indexer en fonction des choix de l'utilisateur;
+- ajouter les fonctions pour passer dans les fichiers et vérifier s'ils ont été modifié et les reindexer;
 
 
 
@@ -33,3 +34,4 @@ voici une description des réalisation précises à faire à chaque étapes:
 
 
 A la longue prévoir une méthode plus correcte de gérer les fichiers symboliques.
+enregister aussi les dates de création ou de modification des fichiers(métadonnées)
