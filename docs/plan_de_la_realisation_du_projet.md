@@ -33,5 +33,9 @@ voici une description des réalisation précises à faire à chaque étapes:
 
 
 
+## Important(tenir compte à long terme)
+
 A la longue prévoir une méthode plus correcte de gérer les fichiers symboliques.
 enregister aussi les dates de création ou de modification des fichiers(métadonnées)
+prévoir une option pour détecter si le fichiers contenant les erreurs à été mis à jour et afficher un message à l'utilisateur lui disant 
+qu'on a rencontré plusieurs problèmes lors de l'indexation des fichiers et de se référer à ce fichier pour voir les causes des erreurs.
