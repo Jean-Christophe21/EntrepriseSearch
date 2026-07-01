@@ -12,7 +12,7 @@ Voici en quelques sortes les différentes étapes et ce qu'on devra faire durant
 
 ## détails des tâches à faire dans chaque sous partie
 voici une description des réalisation précises à faire à chaque étapes:
-### Etapes 1 : réalisation du cœur du moteur d'indexation : 
+### Etapes 1 : réalisation du cœur du moteur d'indexation : (imcomplet)
 - à ce niveau on devra dans un premier temps coder la lecture du contenu du fichier;
 - implementer la logique de parcours des fichiers d'un dossier;
 - implementation de la grande fonction qui se charge de parcourir tous les dossiers de l'arborescence et d'indexer leur contenu;
@@ -21,8 +21,10 @@ voici une description des réalisation précises à faire à chaque étapes:
 - ajouter les fonctions pour passer dans les fichiers et vérifier s'ils ont été modifié et les reindexer;
 
 
-
-
+#### Explication de la logique pour indexer tout les fichiers du disque :
+L'approche se fera comme suit : 
+On commence à la racine par défaut en moins que l'utilisateur décide que d'indexer certains dossier spécifique.
+on utilise un arbre pour enregister 
 
 
 

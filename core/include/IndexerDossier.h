@@ -6,3 +6,4 @@
 namespace fs = std::filesystem;
 using namespace std;
 void indexerFileDossier(fs::path);
+vector<string> listerDossier(fs::path);

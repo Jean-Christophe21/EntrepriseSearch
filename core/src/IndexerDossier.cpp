@@ -1,6 +1,14 @@
 #include <iostream>
 #include "../include/IndexerDossier.h"
 
+vector<string> listerDossier(fs::path) {
+	vector<string> listeDossier;
+	listeDossier.reserve(50);
+
+	return listeDossier;
+}
+
+
 vector<string> testParcoursdossier(const fs::path& chemin) {
 	vector<string> vect_contenu;
 

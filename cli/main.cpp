@@ -10,13 +10,16 @@ using namespace std;
 vector<string> testParcoursdossier(const fs::path& chemin) {
 	vector<string> vect_contenu;
 
+	long nbreIteration = 0;
+
 	if (fs::exists(chemin) && fs::is_directory(chemin)) {
 		try {
 			auto options = std::filesystem::directory_options::skip_permission_denied;
 
 			for (const auto& p : fs::recursive_directory_iterator(chemin, options)) {
-				if (fs::is_regular_file(p))
+				if (true/*fs::is_regular_file(p)*/)
 					vect_contenu.push_back(p.path().string());
+				++nbreIteration;
 			}
 
 		}
@@ -49,7 +52,7 @@ int main() {
 
 
 	chemin.clear();
-	chemin = "C:/Users/amevo/Documents";
+	chemin = "C:/Users/amevo/Documents/Cours et docs";
 	cout << "Afichage des fichier contenu dans le dossier '" << chemin.string() << "'\n";
 	vectMot = testParcoursdossier(chemin);
 
