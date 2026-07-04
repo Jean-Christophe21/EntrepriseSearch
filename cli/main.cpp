@@ -43,7 +43,7 @@ vector<string> testParcoursdossier(const fs::path& chemin) {
 
 int main() {
 
-	fs::path chemin("C:/dossier_fichier_random/file.txt");
+	fs::path chemin(L"C:/dossier_fichier_random/file.txt");
 	vector<string> vectMot = parserFile(chemin);
 
 	//for (string content : vectMot) {
@@ -52,7 +52,7 @@ int main() {
 
 
 	chemin.clear();
-	chemin = "C:/Users/amevo/Documents/Cours et docs";
+	chemin = L"C:/Users/amevo/Documents/Cours et docs";
 	cout << "Afichage des fichier contenu dans le dossier '" << chemin.string() << "'\n";
 	vectMot = testParcoursdossier(chemin);
 

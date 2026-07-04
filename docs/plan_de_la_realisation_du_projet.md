@@ -22,9 +22,30 @@ voici une description des réalisation précises à faire à chaque étapes:
 
 
 #### Explication de la logique pour indexer tout les fichiers du disque :
-L'approche se fera comme suit : 
-On commence à la racine par défaut en moins que l'utilisateur décide que d'indexer certains dossier spécifique.
-on utilise un arbre pour enregister 
+``Note:``\
+Il faut noter que le code se présentera sous une logique orienté objet où on utilisera une classe pour indexer tout le contenu d'un dossier
+et stocker le résultat de l'indexation dans un fichier.
+le lieu de départ de l'indexation des fichiers par notre application dépendra des fonctionnalité superieur qui vont déclencher l'indexation.
+Ici nous devons juste nous charge de décrire la logique pour l'indexation.\
+
+#### prérequis de base :
+Il faut une classe qui se chargera de gérér l'indexation d'un dossier.\
+Cette classe contiendra :
+- Une pile(chargé de contenir la structure de l'arborescence suivi pour arriver au niveau actuel)\
+- Un dictionnaire avec comme clé un string(``std::filesystem::string_type``) et valeur un ``vector<std::filesystem::string_type>`` destiné à
+stocker le résultat de l'indexation avec comme clé le nom chemin du fichier et valeur le retour de l'indexation du fichier.\
+
+
+L'approche se fera suivant ``l'algorithme de parcours en profondeur(DFS)`` se fera comme suit :\
+- On prend le 1er dossier qu'on passe dans la pile;
+- si ce dossier contient un autre on le passe dans la liste jusqu'à atteindre le dernier dossier qui peut-être soit vide ou pas;
+- ensuite on indexe les fichiers de ce dossier qu'on passe dans le dictionnaire(prévoir ou utiliser une manière très intelligente pour 
+ enrgistrer directement dans un fichier les index et ou bien en même temps les ajouter à l'index existant des fichiers);
+- retirer le dossier actuel de la pile et on indexe les fichiers s'il y en a de ce dossier ainsi de suite jusqu'à atteindre le dossier 
+racine dont on est parti.
+
+
+
 
 
 
