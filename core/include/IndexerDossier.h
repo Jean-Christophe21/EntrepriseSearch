@@ -1,9 +1,24 @@
 #pragma once
 
 #include<filesystem>
+#include <vector>
+#include <stack>
+#include <unordered_map>
+#include <string>
 
-// inclusion de filesystem pour pouvoir gérer l'accès aux fichiers les lire et les parser
 namespace fs = std::filesystem;
 using namespace std;
-void indexerFileDossier(fs::path);
-vector<string> listerDossier(fs::path);
+
+
+class IndexerDossier
+{
+public:
+	IndexerDossier(fs::path cheminDossier);
+	~IndexerDossier();
+
+private:
+	fs::path cheminDossier;
+	std::stack<fs::path> arborescenceDossier;
+
+	std::unordered_map<fs::path, vector<fs::path::string_type>> resultatIndexation;
+};

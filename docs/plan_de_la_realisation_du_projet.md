@@ -1,6 +1,6 @@
 # Plan pour la réalisation de ce Projet EnterpriseSearch :
 
-Nous allons structurer les différentes étapes pour réaliser notre projet ``EnterpriseSearch``.\
+Nous allons structurer les différentes étapes pour réaliser notre projet ``EnterpriseSearch``.  
 Voici en quelques sortes les différentes étapes et ce qu'on devra faire durant ces différentes parties :
 
 1. Dans un premier temps nous devrons mettre en place la partie du cœur de l'application chargé de l'indexation des fichiers;
@@ -22,22 +22,22 @@ voici une description des réalisation précises à faire à chaque étapes:
 
 
 #### Explication de la logique pour indexer tout les fichiers du disque :
-``Note:``\
+``Note:``  
 Il faut noter que le code se présentera sous une logique orienté objet où on utilisera une classe pour indexer tout le contenu d'un dossier
 et stocker le résultat de l'indexation dans un fichier.
 le lieu de départ de l'indexation des fichiers par notre application dépendra des fonctionnalité superieur qui vont déclencher l'indexation.
-Ici nous devons juste nous charge de décrire la logique pour l'indexation.\
+Ici nous devons juste nous charge de décrire la logique pour l'indexation.  
 
 #### prérequis de base :
-Il faut une classe qui se chargera de gérér l'indexation d'un dossier.\
+Il faut une classe qui se chargera de gérér l'indexation d'un dossier.  
 Cette classe contiendra :
-- Une pile(chargé de contenir la structure de l'arborescence suivi pour arriver au niveau actuel)\
+- Une pile(chargé de contenir la structure de l'arborescence suivi pour arriver au niveau actuel)  
 - Un dictionnaire avec comme clé un string(``std::filesystem::string_type``) et valeur un ``vector<std::filesystem::string_type>`` destiné à
-stocker le résultat de l'indexation avec comme clé le nom chemin du fichier et valeur le retour de l'indexation du fichier.\
+stocker le résultat de l'indexation avec comme clé le nom chemin du fichier et valeur le retour de l'indexation du fichier.  
 
 
-L'approche se fera suivant ``l'algorithme de parcours en profondeur(DFS)`` se fera comme suit :\
-- On prend le 1er dossier qu'on passe dans la pile;
+L'approche se fera suivant ``l'algorithme de parcours en profondeur(DFS)`` se fera comme suit :  
+- On prend le 1er dossier du dossier à indexer qu'on passe dans la pile;
 - si ce dossier contient un autre on le passe dans la liste jusqu'à atteindre le dernier dossier qui peut-être soit vide ou pas;
 - ensuite on indexe les fichiers de ce dossier qu'on passe dans le dictionnaire(prévoir ou utiliser une manière très intelligente pour 
  enrgistrer directement dans un fichier les index et ou bien en même temps les ajouter à l'index existant des fichiers);
@@ -62,3 +62,4 @@ A la longue prévoir une méthode plus correcte de gérer les fichiers symboliqu
 enregister aussi les dates de création ou de modification des fichiers(métadonnées)
 prévoir une option pour détecter si le fichiers contenant les erreurs à été mis à jour et afficher un message à l'utilisateur lui disant 
 qu'on a rencontré plusieurs problèmes lors de l'indexation des fichiers et de se référer à ce fichier pour voir les causes des erreurs.
+vérifier s'il n'y a pas déjà une indexation existante d'un fichier avant de le stocker à nouveau.
