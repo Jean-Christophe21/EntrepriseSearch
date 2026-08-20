@@ -10,6 +10,7 @@ namespace fs = std::filesystem;
 using namespace std;
 
 
+// cette classe contient toute la logique pour analyser le contenu d'un dossier et indexer les fichiers qu'il contient
 class IndexerDossier
 {
 public:
@@ -19,6 +20,6 @@ public:
 private:
 	fs::path cheminDossier;
 	std::stack<fs::path> arborescenceDossier;
-
-	std::unordered_map<fs::path, vector<fs::path::string_type>> resultatIndexation;
+	std::stack<fs::path> dossierRestant;
+	std::unordered_map<fs::path, vector<string>> resultatIndexation;
 };

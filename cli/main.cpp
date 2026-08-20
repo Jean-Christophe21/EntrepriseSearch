@@ -1,65 +1,48 @@
 #include<iostream>
 #include <filesystem>
 #include <vector>
+#include <tuple>
 #include "../core/include/ParserFile.h"
+#include "../core/include/utils.h"
 
 namespace fs = std::filesystem;
 using namespace std;
 
-
-vector<string> testParcoursdossier(const fs::path& chemin) {
-	vector<string> vect_contenu;
-
-	long nbreIteration = 0;
-
-	if (fs::exists(chemin) && fs::is_directory(chemin)) {
-		try {
-			auto options = std::filesystem::directory_options::skip_permission_denied;
-
-			for (const auto& p : fs::recursive_directory_iterator(chemin, options)) {
-				if (true/*fs::is_regular_file(p)*/)
-					vect_contenu.push_back(p.path().string());
-				++nbreIteration;
-			}
-
-		}
-		catch (std::filesystem::filesystem_error& e) {				//////////////////////////////////// Prevoir une plus bonne gestion des exceptions ici.
-			std::cerr << "Erreur filesystem : " << e.what() << std::endl;
-		}
-		catch (std::system_error& e) {
-			std::cerr << "Erreur système : " << e.what() << std::endl;
-
-		}
-		catch (std::exception& e) {
-			std::cerr << "Erreur système : " << e.what() << std::endl;
-
-		}
-	}
-
-
-	return vect_contenu;
-}
-
-
 int main() {
 
-	fs::path chemin(L"C:/dossier_fichier_random/file.txt");
-	vector<string> vectMot = parserFile(chemin);
 
-	//for (string content : vectMot) {
+#ifdef _WIN32
+	//fs::path chemin(L"Path/vers/le/fichier.json");
+	fs::path chemin(L"C:/Users/amevo/Documents/fichiers divers/");
+#elif defined(__linux__)
+	fs::path chemin("Path/vers/le/fichier.json");
+#endif
+
+
+	//auto [nom_chemin, resultIndexation] = indexerFile(chemin);
+
+	//cout << "Afichage des information du résultat de l'indexation du contenu du fichier: '" << chemin.string() << "': \n";
+	//#ifdef _WIN32
+	//std::wcout << "nom du fichier : " << nom_chemin.c_str() << "\n";
+
+	//#elif defined(__linux__)
+
+	//	std::cout << "nom du fichier : " << nom_chemin.c_str() << "\n";
+
+	//#endif
+
+	//cout << "On a en tout : " << resultIndexation.size() << "mots.\nVoici la liste : \n";
+	//for (string content : resultIndexation) {
 	//	cout << content << "\n";
-	//}
 
-
-	chemin.clear();
-	chemin = L"C:/Users/amevo/Documents/Cours et docs";
-	cout << "Afichage des fichier contenu dans le dossier '" << chemin.string() << "'\n";
-	vectMot = testParcoursdossier(chemin);
-
-	cout << "On a en tout : " << vectMot.size() << "fichiers détecté dans le dossier\n";
-	for (string content : vectMot) {
-		cout << content << "\n";
-	}
+	#ifdef _WIN32
+			wcout << chemin << "\n";
+	
+	#elif defined(__linux__)
+	
+			cout << chemin << "\n";
+	
+	#endif
 
 	return 0;
 }

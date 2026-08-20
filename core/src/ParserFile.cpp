@@ -2,7 +2,10 @@
 #include <iostream>
 #include <execution>
 
-stringstream lireFile(const fs::path& chemin) {
+// fichier à simplifier à la longue
+
+// l'objectif de cette fonction est de lire le contenu du fichier et de l'envoyer dans un flux
+stringstream LireFileContent(const fs::path& chemin) {
 	ifstream fichier(chemin.string());
 	std::stringstream contenu;
 	if (fichier.is_open()) {
@@ -20,6 +23,8 @@ stringstream lireFile(const fs::path& chemin) {
 	return (stringstream)result;
 }
 
+
+// fonction pour néttoyer le contenu lu des chiffres et signes de ponctuations non utile à indexer et retourner les mots contenu dans le fichier dans un vecteur
 stringstream cleanFileContent(string contenu) {
 	for (char& c : contenu) {
 		if (std::ispunct(static_cast<unsigned char>(c)) || std::isdigit(static_cast<unsigned char>(c))) {
@@ -29,14 +34,14 @@ stringstream cleanFileContent(string contenu) {
 	return stringstream(contenu);
 }
 
+// fonction complete pour lire un fichier néttoyer son contenu et 
 std::vector<std::string> parserFile(const fs::path& chemin){
 	vector<string> vectMot;
 	string mot;
-	stringstream Filecontent = lireFile(chemin);
+	stringstream Filecontent = LireFileContent(chemin);
 	Filecontent = cleanFileContent(Filecontent.str());
 	while (Filecontent >> mot) {
 		vectMot.push_back(mot);
 	}
 	return vectMot;
 }
-
