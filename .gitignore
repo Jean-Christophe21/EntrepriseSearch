@@ -364,3 +364,6 @@ FodyWeavers.xsd
 
 # dossier docs sur mon projet :
 docs/
+
+# dossier vcpkg Installshield
+./vcpkg_installed
