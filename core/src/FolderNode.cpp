@@ -47,7 +47,7 @@ fs::path::string_type FolderNode::getPath()
 	if (!m_parentFolder) {
 
 		#if defined(_WIN32)
-			path = fs::path("C:/");
+			path = fs::path("C:/"); 
 		#elif defined (__linux__)
 			path = fs::path("/");
 		#else
