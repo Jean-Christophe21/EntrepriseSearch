@@ -368,3 +368,4 @@ docs/
 # dossier vcpkg Installshield
 ./vcpkg_installed
 /vcpkg_installed/vcpkg
+/CMakePresets.json
