@@ -7,8 +7,7 @@ endif()
 
 project ("EntrepriseSearch")
 
-find_package(fmt CONFIG REQUIRED)
-include(CTest)
+#find_package(fmt CONFIG REQUIRED)
 
 add_subdirectory ("src")
 add_subdirectory ("tests")

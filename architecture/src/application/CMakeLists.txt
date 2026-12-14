@@ -1,8 +1,0 @@
-add_library(entreprise_application INTERFACE)
-add_library(EntrepriseSearch::Application ALIAS entreprise_application)
-
-target_include_directories(entreprise_application INTERFACE
-	"${CMAKE_CURRENT_SOURCE_DIR}/include"
-)
-target_compile_features(entreprise_application INTERFACE cxx_std_20)
-target_link_libraries(entreprise_application INTERFACE EntrepriseSearch::Domain)

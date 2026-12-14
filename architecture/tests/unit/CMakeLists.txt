@@ -10,5 +10,5 @@ endif()
 
 target_compile_features(EntrepriseSearch PUBLIC cxx_std_20)
 
-target_link_libraries(EntrepriseSearch PRIVATE fmt::fmt)
+#target_link_libraries(EntrepriseSearch PRIVATE fmt::fmt)
 target_link_libraries(EntrepriseSearch PUBLIC core_lib)

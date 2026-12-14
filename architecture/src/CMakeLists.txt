@@ -1,18 +1,16 @@
-add_subdirectory(contracts)
-add_subdirectory(domain)
-add_subdirectory(parsing)
-add_subdirectory(application)
-add_subdirectory(indexing)
-add_subdirectory(infrastructure)
+add_library(core_lib STATIC
+	domain/src/FolderNode.cpp
+	domain/src/Root.cpp
+	parsing/src/ParserFile.cpp
+	indexing/src/IndexerDossier.cpp
+	infrastructure/src/utils.cpp
+)
 
-add_library(core_lib INTERFACE)
-target_link_libraries(core_lib INTERFACE
-	EntrepriseSearch::Contracts
-	EntrepriseSearch::Domain
-	EntrepriseSearch::Parsing
-	EntrepriseSearch::Application
-	EntrepriseSearch::Indexing
-	EntrepriseSearch::Infrastructure
-	EntrepriseSearch::IpcClient
-	EntrepriseSearch::IpcServer
+target_compile_features(core_lib PUBLIC cxx_std_20)
+
+target_include_directories(core_lib PUBLIC
+	domain/include
+	parsing/include
+	indexing/include
+	infrastructure/include
 )
