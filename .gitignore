@@ -362,9 +362,10 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 
-# dossier docs sur mon projet :
+# folder that contains documentation for my project :
 docs/
 
-# dossier vcpkg Installshield
+# vcpkg Installshield folder
 ./vcpkg_installed
 /vcpkg_installed/vcpkg
+/CMakePresets.json	# CMake presets file to avoid pushing local path

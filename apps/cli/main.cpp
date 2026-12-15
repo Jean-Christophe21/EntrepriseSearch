@@ -2,8 +2,8 @@
 #include <filesystem>
 #include <vector>
 #include <tuple>
-#include "../core/include/ParserFile.h"
-#include "../core/include/utils.h"
+#include "ParserFile.h"
+#include "utils.h"
 
 namespace fs = std::filesystem;
 using namespace std;

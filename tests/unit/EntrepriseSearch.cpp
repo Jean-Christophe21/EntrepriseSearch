@@ -5,7 +5,7 @@
 #include <fmt/core.h>
 #include <fmt/color.h>
 #include <filesystem>
-#include "../core/include/ParserFile.h"
+#include "ParserFile.h"
 
 namespace fs = std::filesystem;
 using namespace std;
