@@ -369,4 +369,3 @@ docs/
 ./vcpkg_installed
 /vcpkg_installed/vcpkg
 /CMakePresets.json	# CMake presets file to avoid pushing local path
-/architecture/CMakePresets.json
