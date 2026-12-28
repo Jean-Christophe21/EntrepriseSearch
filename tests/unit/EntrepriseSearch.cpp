@@ -2,8 +2,8 @@
 //
 
 #include "EntrepriseSearch.h"
-#include <fmt/core.h>
-#include <fmt/color.h>
+//#include <fmt/core.h>
+//#include <fmt/color.h>
 #include <filesystem>
 #include "ParserFile.h"
 
