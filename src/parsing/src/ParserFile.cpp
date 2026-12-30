@@ -31,6 +31,7 @@ stringstream cleanFileContent(string contenu) {
 			c = ' ';
 		}
 	}
+	// ajouter par la suite le nettoyage des elements de ponctuations les mots qui se répètent trop afin de réduire la taille de l'index
 	return stringstream(contenu);
 }
 
